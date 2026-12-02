@@ -1,0 +1,106 @@
+name: Release Kompabar ZIP
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Read version and release notes
+        id: meta
+        run: |
+          python3 -c '
+          import json, os, re
+
+          ver = ""
+          notes = ""
+
+          if os.path.exists("version.json"):
+              with open("version.json", "r", encoding="utf-8") as f:
+                  data = json.load(f)
+                  ver = str(data.get("version", "")).strip()
+                  notes = str(data.get("notes", "")).strip()
+
+          if os.path.exists("manifest.json"):
+              with open("manifest.json", "r", encoding="utf-8") as f:
+                  mdata = json.load(f)
+                  mver = str(mdata.get("version", "")).strip()
+                  if not ver:
+                      ver = mver
+                  elif mver and ver != mver:
+                      raise SystemExit(f"Version mismatch: version.json ({ver}) != manifest.json ({mver})")
+                  if not notes:
+                      notes = str(mdata.get("description", "")).strip()
+
+          if not ver or not re.fullmatch(r"\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?", ver):
+              raise SystemExit(f"Invalid version format: {ver!r}")
+
+          tag = f"v{ver}" if not ver.startswith("v") else ver
+          notes_file = "release_notes.txt"
+          with open(notes_file, "w", encoding="utf-8") as nf:
+              nf.write(notes or f"Automated release for Kompabar {tag}")
+
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+              out.write(f"version={ver}\n")
+              out.write(f"tag={tag}\n")
+              out.write(f"notes_file={notes_file}\n")
+          '
+
+      - name: Package Kompabar extension ZIP
+        env:
+          TAG: ${{ steps.meta.outputs.tag }}
+        run: |
+          mkdir -p dist
+          python3 -c '
+          import os, zipfile
+
+          tag = os.environ["TAG"]
+          zip_name = f"dist/kompabar-{tag}.zip"
+          include_files = [
+              "manifest.json",
+              "version.json",
+              "background.js",
+              "content.js",
+              "options.html",
+              "options.js",
+              "popup.html",
+              "popup.js",
+              "ui.css",
+              "README.md"
+          ]
+
+          with zipfile.ZipFile(zip_name, "w", zipfile.ZIP_DEFLATED) as zf:
+              for fname in include_files:
+                  if os.path.exists(fname):
+                      zf.write(fname, arcname=f"kompabar/{fname}")
+
+          if not os.path.exists(zip_name) or os.path.getsize(zip_name) == 0:
+              raise SystemExit("ZIP package was not created or is empty.")
+
+          print("Packaged:", zip_name)
+          '
+
+      - name: Create or update GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ steps.meta.outputs.tag }}
+          NOTES_FILE: ${{ steps.meta.outputs.notes_file }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist/*.zip --clobber
+            gh release edit "$TAG" --notes-file "$NOTES_FILE"
+          else
+            gh release create "$TAG" dist/*.zip \
+              --title "Kompabar $TAG" \
+              --notes-file "$NOTES_FILE"
+          fi
