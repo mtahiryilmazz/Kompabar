@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Kompabar — WinUI Ayarlar</title>
+  <link rel="stylesheet" href="ui.css">
+</head>
+<body class="settings-page">
+  <main class="fluent-shell">
+    <header class="fluent-header">
+      <div class="brand-group">
+        <div class="brand-mark">R</div>
+        <div>
+          <strong>Kompabar</strong>
+          <small>WinUI Fluent Ayarlar · Çubuk, Tema ve Konumlandırma</small>
+        </div>
+      </div>
+      <button id="openBookmarksTop" class="icon-action" type="button">⭐ Yer İmleri</button>
+    </header>
+
+    <section class="fluent-card">
+      <div class="card-title">Çubuk ve Konum</div>
+      <div class="setting-item">
+        <div class="setting-left">
+          <div class="setting-ico">⚡</div>
+          <div><strong>Yer imleri çubuğunu göster</strong><small>Web sayfalarında yer imleri çubuğunu aç/kapat.</small></div>
+        </div>
+        <label class="switch"><input id="enabled" type="checkbox"><span class="slider"></span></label>
+      </div>
+      <div class="setting-item">
+        <div class="setting-left">
+          <div class="setting-ico">📌</div>
+          <div><strong>Kenara sıfır yapışık mod</strong><small>Ekran kenarına 0px tam genişlik yapışık şerit kullanır.</small></div>
+        </div>
+        <label class="switch"><input id="docked" type="checkbox"><span class="slider"></span></label>
+      </div>
+      <div class="setting-item">
+        <div class="setting-left">
+          <div class="setting-ico">↕️</div>
+          <div><strong>Dikey konum</strong><small>Çubuğu ekranın üst veya alt kenarına yerleştirir.</small></div>
+        </div>
+        <select id="position" class="fluent-select">
+          <option value="top">En Üst</option>
+          <option value="bottom">En Alt</option>
+        </select>
+      </div>
+      <div class="setting-item">
+        <div class="setting-left">
+          <div class="setting-ico">↔️</div>
+          <div><strong>Yer imi hizalama</strong><small>Simgelerin çubuk içindeki yatay konumunu seçin.</small></div>
+        </div>
+        <div class="align-group" id="alignButtons" role="group" aria-label="Yer imi hizalama">
+          <button class="align-btn" data-align="left" type="button" title="Sola hizala" aria-label="Sola hizala">
+            <svg viewBox="0 0 16 16"><path d="M2 2h1.5v12H2V2zm3.5 2h8v2.5h-8V4zm0 5.5h5.5V12H5.5V9.5z"/></svg>
+          </button>
+          <button class="align-btn" data-align="center" type="button" title="Ortala" aria-label="Ortala">
+            <svg viewBox="0 0 16 16"><path d="M7.25 2h1.5v12h-1.5V2zM3 4h10v2.5H3V4zm1.5 5.5h7V12h-7V9.5z"/></svg>
+          </button>
+          <button class="align-btn" data-align="right" type="button" title="Sağa hizala" aria-label="Sağa hizala">
+            <svg viewBox="0 0 16 16"><path d="M12.5 2H14v12h-1.5V2zM2.5 4h8v2.5h-8V4zM5 9.5h5.5V12H5V9.5z"/></svg>
+          </button>
+          <button class="align-btn" data-align="space-between" type="button" title="Eşit dağıt" aria-label="Eşit dağıt">
+            <svg viewBox="0 0 16 16"><path d="M2 2h1.5v12H2V2zm10.5 0H14v12h-1.5V2zM6 5h4v6H6V5z"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="setting-item">
+        <div class="setting-left">
+          <div class="setting-ico">📐</div>
+          <div><strong>Sayfa içeriğini kaydır</strong><small>Gemini dahil sayfa üst kısmını ve sabit menüleri aşağı kaydırır.</small></div>
+        </div>
+        <label class="switch"><input id="pushPage" type="checkbox"><span class="slider"></span></label>
+      </div>
+      <div class="setting-item">
+        <div class="setting-left">
+          <div class="setting-ico">🙈</div>
+          <div><strong>Otomatik gizle</strong><small>İmleç yaklaşana kadar çubuğu ince şeride gizler.</small></div>
+        </div>
+        <label class="switch"><input id="autoHide" type="checkbox"><span class="slider"></span></label>
+      </div>
+    </section>
+
+    <section class="fluent-card">
+      <div class="card-title">Tema ve Boyut</div>
+      <div class="setting-item">
+        <div class="setting-left">
+          <div class="setting-ico">🎨</div>
+          <div><strong>Tema</strong><small>Şeffaf, Koyu, Antrasit veya Beyaz görünüm seçin.</small></div>
+        </div>
+        <select id="theme" class="fluent-select">
+          <option value="system">Sistem varsayılanı</option>
+          <option value="transparent">Şeffaf (Buzlu Cam)</option>
+          <option value="dark">Koyu</option>
+          <option value="anthracite">Antrasit</option>
+          <option value="white">Beyaz</option>
+        </select>
+      </div>
+      <div class="setting-item">
+        <div class="setting-left">
+          <div class="setting-ico">🖼️</div>
+          <div><strong>İkon boyutu</strong><small>Yer imi simgelerinin piksel boyutu (12–40 px).</small></div>
+        </div>
+        <div class="range-wrap">
+          <input id="iconSize" type="range" min="12" max="40" value="18">
+          <output id="iconSizeValue">18 px</output>
+        </div>
+      </div>
+      <div class="setting-item">
+        <div class="setting-left">
+          <div class="setting-ico">📏</div>
+          <div><strong>Çubuk yüksekliği</strong><small>Şerit yüksekliğini büyütüp küçültün (24–56 px).</small></div>
+        </div>
+        <div class="range-wrap">
+          <input id="barHeight" type="range" min="24" max="56" value="32">
+          <output id="barHeightValue">32 px</output>
+        </div>
+      </div>
+      <div class="setting-item">
+        <div class="setting-left">
+          <div class="setting-ico">↔</div>
+          <div><strong>Öğe aralığı</strong><small>Simgeler arası yatay boşluk (0–24 px).</small></div>
+        </div>
+        <div class="range-wrap">
+          <input id="gap" type="range" min="0" max="24" value="6">
+          <output id="gapValue">6 px</output>
+        </div>
+      </div>
+      <div class="setting-item">
+        <div class="setting-left">
+          <div class="setting-ico">🏷️</div>
+          <div><strong>Simgelerin yanında isim göster</strong><small>Kapalıyken simgeler sabit durur; URL simgenin altında ipucu olarak görünür.</small></div>
+        </div>
+        <label class="switch"><input id="showLabelsOnHover" type="checkbox"><span class="slider"></span></label>
+      </div>
+      <div class="setting-item">
+        <div class="setting-left">
+          <div class="setting-ico">📁</div>
+          <div><strong>Klasör adlarını göster</strong><small>Klasörlerin yanında başlıklarını gösterir.</small></div>
+        </div>
+        <label class="switch"><input id="showFolderNames" type="checkbox"><span class="slider"></span></label>
+      </div>
+      <div class="setting-item">
+        <div class="setting-left">
+          <div class="setting-ico">💬</div>
+          <div><strong>Klasör adlarını üzerine gelince göster</strong><small>İmleç klasör simgesinin üzerindeyken klasör adını ipucu olarak gösterir.</small></div>
+        </div>
+        <label class="switch"><input id="showFolderNamesOnHover" type="checkbox"><span class="slider"></span></label>
+      </div>
+    </section>
+
+    <section class="fluent-card">
+      <div class="card-title">Hızlı İşlemler</div>
+      <div class="action-grid">
+        <button id="openBookmarks" class="btn-secondary" type="button">🔖 Yer İmleri Yöneticisi</button>
+        <button id="resetIcons" class="btn-secondary" type="button">🎨 Özel Simgeleri Sıfırla</button>
+        <button id="resetDefaults" class="btn-secondary" type="button">↩️ Varsayılanlara Dön</button>
+      </div>
+    </section>
+
+    <section class="fluent-card">
+      <div class="card-title">GitHub Güncelleme (mtahiryilmazz/Kompabar)</div>
+      <div class="setting-item">
+        <div class="setting-left">
+          <div class="setting-ico">🐙</div>
+          <div>
+            <strong id="ghStatusTitle">Sürüm durumu kontrol ediliyor...</strong>
+            <small id="ghStatusDesc">Mevcut sürüm: v0.8.7 · Depo: mtahiryilmazz/Kompabar</small>
+          </div>
+        </div>
+        <button id="checkGhUpdate" class="icon-action" type="button">🔄 Kontrol Et</button>
+      </div>
+      <div class="setting-item" id="ghDownloadRow" style="display:none">
+        <div class="setting-left">
+          <div class="setting-ico">📦</div>
+          <div>
+            <strong>Güncel dosyaları indir</strong>
+            <small id="ghBundleInfo">GitHub'daki en son sürümü pakete hazırlar.</small>
+          </div>
+        </div>
+        <button id="downloadGhBundle" class="icon-action" type="button">⬇️ Paketi İndir</button>
+      </div>
+    </section>
+
+    <p id="saved" class="saved-banner" role="status">Ayarlar otomatik kaydedilir.</p>
+  </main>
+  <script src="options.js"></script>
+</body>
+</html>

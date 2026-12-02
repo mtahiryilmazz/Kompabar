@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "Kompabar",
+  "version": "0.8.7",
+  "description": "Kompakt ve özelleştirilebilir yer imi çubuğu: hızlı ikon önbelleği, anlık çubuk yükleme, klasör simgesi renklendirme ve GitHub entegreli güncelleme altyapısı.",
+  "permissions": ["bookmarks", "storage", "favicon", "tabs"],
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*",
+    "https://raw.githubusercontent.com/*",
+    "https://api.github.com/*"
+  ],
+  "background": { "service_worker": "background.js" },
+  "action": {
+    "default_title": "Kompabar",
+    "default_popup": "popup.html"
+  },
+  "options_page": "options.html",
+  "content_scripts": [{
+    "matches": ["http://*/*", "https://*/*"],
+    "js": ["content.js"],
+    "run_at": "document_start"
+  }]
+}

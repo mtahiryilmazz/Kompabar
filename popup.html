@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Kompabar</title>
+  <link rel="stylesheet" href="ui.css">
+</head>
+<body class="popup">
+  <header class="fluent-header">
+    <div class="brand-group">
+      <div class="brand-mark">R</div>
+      <div>
+        <strong>Kompabar</strong>
+        <small>WinUI Hızlı Panel</small>
+      </div>
+    </div>
+    <button id="optionsTop" class="icon-action" type="button" title="Ayarlar">⚙️</button>
+  </header>
+
+  <main>
+    <div class="fluent-group">
+      <div class="fluent-row">
+        <div class="row-meta">
+          <span class="row-ico">⚡</span>
+          <div><strong>Çubuk aktif</strong><small>Sayfalarda yer imleri şeridi</small></div>
+        </div>
+        <label class="switch"><input id="enabled" type="checkbox"><span class="slider"></span></label>
+      </div>
+      <div class="fluent-row">
+        <div class="row-meta">
+          <span class="row-ico">📌</span>
+          <div><strong>Kenara yapışık (0px)</strong><small>Üst/alt kenara tam genişlik</small></div>
+        </div>
+        <label class="switch"><input id="docked" type="checkbox"><span class="slider"></span></label>
+      </div>
+      <div class="fluent-row">
+        <div class="row-meta">
+          <span class="row-ico">📐</span>
+          <div><strong>Sayfayı kaydır</strong><small>Gemini dahil içerik üstünü örtmeyi önle</small></div>
+        </div>
+        <label class="switch"><input id="pushPage" type="checkbox"><span class="slider"></span></label>
+      </div>
+    </div>
+
+    <div class="fluent-group">
+      <div class="seg-grid" id="themeButtons">
+        <button class="seg-btn" data-theme="transparent" type="button">🪟<span>Şeffaf</span></button>
+        <button class="seg-btn" data-theme="dark" type="button">🌑<span>Koyu</span></button>
+        <button class="seg-btn" data-theme="anthracite" type="button">🪨<span>Antrasit</span></button>
+        <button class="seg-btn" data-theme="white" type="button">☀️<span>Beyaz</span></button>
+      </div>
+      <div class="fluent-row">
+        <div class="row-meta">
+          <span class="row-ico">↔️</span>
+          <div><strong>Hizalama</strong></div>
+        </div>
+        <div class="align-group" id="alignButtons" role="group" aria-label="Yer imi hizalama">
+          <button class="align-btn" data-align="left" type="button" title="Sola hizala" aria-label="Sola hizala">
+            <svg viewBox="0 0 16 16"><path d="M2 2h1.5v12H2V2zm3.5 2h8v2.5h-8V4zm0 5.5h5.5V12H5.5V9.5z"/></svg>
+          </button>
+          <button class="align-btn" data-align="center" type="button" title="Ortala" aria-label="Ortala">
+            <svg viewBox="0 0 16 16"><path d="M7.25 2h1.5v12h-1.5V2zM3 4h10v2.5H3V4zm1.5 5.5h7V12h-7V9.5z"/></svg>
+          </button>
+          <button class="align-btn" data-align="right" type="button" title="Sağa hizala" aria-label="Sağa hizala">
+            <svg viewBox="0 0 16 16"><path d="M12.5 2H14v12h-1.5V2zM2.5 4h8v2.5h-8V4zM5 9.5h5.5V12H5V9.5z"/></svg>
+          </button>
+          <button class="align-btn" data-align="space-between" type="button" title="Eşit dağıt" aria-label="Eşit dağıt">
+            <svg viewBox="0 0 16 16"><path d="M2 2h1.5v12H2V2zm10.5 0H14v12h-1.5V2zM6 5h4v6H6V5z"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="stepper-row">
+        <div class="stepper-card">
+          <span>İkon boyutu</span>
+          <div class="stepper-bar">
+            <button id="iconDec" type="button">−</button>
+            <strong id="iconSizeLabel">18px</strong>
+            <button id="iconInc" type="button">+</button>
+          </div>
+        </div>
+        <div class="stepper-card">
+          <span>Çubuk boyu</span>
+          <div class="stepper-bar">
+            <button id="barDec" type="button">−</button>
+            <strong id="barHeightLabel">32px</strong>
+            <button id="barInc" type="button">+</button>
+          </div>
+        </div>
+      </div>
+      <div class="fluent-row">
+        <div class="row-meta">
+          <span class="row-ico">↔</span>
+          <div><strong>Simge aralığı</strong><small id="gapSubLabel">6 px</small></div>
+        </div>
+        <div class="align-group">
+          <button id="gapDec" class="align-btn" type="button" title="Aralığı azalt" aria-label="Aralığı azalt">−</button>
+          <button id="gapInc" class="align-btn" type="button" title="Aralığı artır" aria-label="Aralığı artır">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="popup-footer">
+      <button id="options" class="btn-primary" type="button">⚙️ Ayarlar</button>
+      <button id="chromeBookmarks" class="btn-secondary" type="button">⭐ Yer İmleri</button>
+    </div>
+    <p id="status" class="status-text" role="status"></p>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>

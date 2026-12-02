@@ -1,0 +1,7 @@
+{
+  "version": "0.8.7",
+  "name": "Kompabar",
+  "repo": "mtahiryilmazz/Kompabar",
+  "branch": "main",
+  "notes": "Speed up toolbar and icon loading with persistent storage favicon cache, document_start injection, and instant domain favicon fallback."
+}

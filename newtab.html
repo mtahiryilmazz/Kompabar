@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Yeni Sekme — Kompabar</title>
+  <link rel="stylesheet" href="ui.css">
+  <style>
+    body.nt-page {
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 64px 20px 40px;
+      background: var(--fluent-bg);
+      color: var(--fluent-fg);
+    }
+    .nt-card {
+      width: 100%;
+      max-width: 680px;
+      background: var(--fluent-card);
+      border: 1px solid var(--fluent-stroke);
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: var(--fluent-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .nt-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .nt-search {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--fluent-stroke-strong);
+      background: var(--fluent-subtle);
+      color: var(--fluent-fg);
+      font: 14px inherit;
+      outline: none;
+    }
+    .nt-search:focus {
+      border-color: var(--fluent-accent);
+    }
+    .nt-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+      gap: 10px;
+    }
+    .nt-tile {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+      padding: 12px 8px;
+      border-radius: 9px;
+      border: 1px solid var(--fluent-stroke);
+      background: var(--fluent-subtle);
+      color: var(--fluent-fg);
+      text-decoration: none;
+      font-size: 12px;
+      text-align: center;
+      overflow: hidden;
+    }
+    .nt-tile:hover {
+      border-color: var(--fluent-stroke-strong);
+      filter: brightness(1.03);
+    }
+    .nt-tile img, .nt-tile span.ico {
+      width: 24px;
+      height: 24px;
+      object-fit: contain;
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+    }
+    .nt-tile span.title {
+      width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body class="nt-page">
+  <main class="nt-card">
+    <div class="nt-top">
+      <div class="brand-group">
+        <div class="brand-mark">K</div>
+        <div>
+          <strong>Kompabar</strong>
+          <small>Yeni Sekme Ana Ekranı</small>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button id="ntBookmarks" class="icon-action" type="button">⭐ Yer İmleri</button>
+        <button id="ntOptions" class="icon-action" type="button">⚙️ Ayarlar</button>
+      </div>
+    </div>
+    <input id="ntSearch" class="nt-search" type="search" placeholder="Yer imlerinde veya web'de ara...">
+    <div id="ntGrid" class="nt-grid"></div>
+  </main>
+  <script src="newtab.js"></script>
+  <script src="content.js"></script>
+</body>
+</html>
