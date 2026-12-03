@@ -1,7 +1,8 @@
-{
-  "version": "0.8.7",
+﻿{
+  "version": "0.8.8",
   "name": "Kompabar",
   "repo": "mtahiryilmazz/Kompabar",
   "branch": "main",
-  "notes": "Speed up toolbar and icon loading with persistent storage favicon cache, document_start injection, and instant domain favicon fallback."
+  "notes": "Google-style flat new tab page, new tab override, and Gemini sidebar/logo offset fix."
 }
+

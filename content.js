@@ -1,4 +1,4 @@
-(() => {
+﻿(() => {
   "use strict";
   const HOST_ID = "__roomy_bookmarks_toolbar_host__";
   const SHIFT_STYLE_ID = "__roomy_page_shift_style__";
@@ -152,7 +152,7 @@
 
   function clearShiftedElements() {
     document.querySelectorAll("[data-roomy-shifted-top]").forEach(el => {
-      el.style.removeProperty("top");
+      el.style.removeProperty("top"); el.style.removeProperty("height");
       delete el.dataset.roomyShiftedTop;
     });
   }
@@ -183,17 +183,17 @@
     });
   }
 
-  function shiftFixedElementsDown(offset) {
+  function shiftFixedElementsDown(offset, anyWidth = false) {
     const vh = window.innerHeight || document.documentElement.clientHeight || 900;
-    const candidates = document.querySelectorAll("header, nav, [role='banner'], mat-toolbar, .mat-toolbar, .navbar, .topbar, .app-header, div, section");
+    const candidates = document.querySelectorAll("header, nav, [role='banner'], mat-toolbar, .mat-toolbar, .navbar, .topbar, .app-header, div, section, a, img, span, button, [class*=logo], [class*=header]");
     let count = 0;
     for (const el of candidates) {
-      if (count > 120) break;
+      if (count > 200) break;
       if (el.id === HOST_ID || el.id === SHIFT_STYLE_ID || el.closest("#" + HOST_ID)) continue;
       const cs = window.getComputedStyle(el);
-      if (cs.position !== "fixed" && cs.position !== "sticky") continue;
+      if (cs.position !== "fixed" && cs.position !== "sticky" && !(anyWidth && cs.position === "absolute")) continue;
       const rect = el.getBoundingClientRect();
-      if (rect.width < window.innerWidth * 0.4 || rect.height <= 0 || rect.height > vh * 0.35) continue;
+      if ((!anyWidth && rect.width < window.innerWidth * 0.4) || rect.height <= 0 || rect.height > vh * 0.35) continue;
       if (rect.top >= -2 && rect.top <= offset + 24) {
         const prevTop = parseFloat(cs.top);
         const baseTop = Number.isFinite(prevTop) ? prevTop : rect.top;
@@ -233,12 +233,28 @@
           padding-top: ${offset}px !important;
           box-sizing: border-box !important;
         }
-        body > *:not(#${HOST_ID}):not(#${SHIFT_STYLE_ID}):not(script):not(style):not(link) {
-          top: ${offset}px !important;
+        body {
           height: calc(100dvh - ${offset}px) !important;
+          min-height: 0 !important;
         }
       `;
       (document.head || document.documentElement).appendChild(styleEl);
+      const run = () => {
+        if (!settings.enabled || !settings.pushPage) return;
+        clearShiftedElements();
+        const vh = window.innerHeight || 900;
+        for (const el of document.querySelectorAll("body *")) {
+          if (el.closest("#" + HOST_ID) || el.parentElement?.closest("[data-roomy-shifted-top]")) continue;
+          const cs = window.getComputedStyle(el);
+          if (cs.position !== "fixed" && cs.position !== "absolute" && cs.position !== "sticky") continue;
+          const rect = el.getBoundingClientRect();
+          if (rect.height <= 0 || rect.width <= 0 || rect.top < -2 || rect.top > offset + 24) continue;
+          el.style.setProperty("top", `${offset}px`, "important");
+          if (rect.height >= vh * 0.6) el.style.setProperty("height", `calc(100dvh - ${offset}px)`, "important");
+          el.dataset.roomyShiftedTop = "1";
+        }
+      };      run();
+      [300, 900, 2000].forEach(ms => setTimeout(run, ms));
       return;
     }
 
@@ -1350,3 +1366,5 @@
 
   sendRequest();
 })();
+
+

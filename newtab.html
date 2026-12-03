@@ -1,9 +1,9 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="tr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Yeni Sekme — Kompabar</title>
+  <title>Yeni Sekme</title>
   <link rel="stylesheet" href="ui.css">
   <style>
     body.nt-page {
@@ -12,101 +12,72 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      padding: 64px 20px 40px;
-      background: var(--fluent-bg);
-      color: var(--fluent-fg);
+      padding: 0 20px;
+      background: #fff;
+      color: #202124;
+      font-family: Arial, sans-serif;
     }
-    .nt-card {
-      width: 100%;
-      max-width: 680px;
-      background: var(--fluent-card);
-      border: 1px solid var(--fluent-stroke);
-      border-radius: 14px;
-      padding: 22px;
-      box-shadow: var(--fluent-shadow);
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
+    body.nt-page[data-ui-theme="dark"] { background: #202124; color: #e8eaed; }
+    .nt-links {
+      position: absolute; top: 12px; right: 16px;
+      display: flex; gap: 8px;
     }
-    .nt-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+    .nt-links button {
+      border: 0; background: transparent; color: inherit; cursor: pointer;
+      font-size: 13px; padding: 8px 12px; border-radius: 18px;
     }
+    .nt-links button:hover { background: rgba(128,128,128,.18); }
+    .nt-center {
+      margin-top: 26vh; width: 100%; max-width: 584px;
+      display: flex; flex-direction: column; align-items: center; gap: 28px;
+    }
+    .nt-logo {
+      font-size: 80px; font-weight: 500; letter-spacing: -3px; user-select: none;
+      font-family: "Product Sans", Arial, sans-serif;
+    }
+    .nt-logo span:nth-child(1), .nt-logo span:nth-child(4) { color: #4285f4; }
+    .nt-logo span:nth-child(2), .nt-logo span:nth-child(6) { color: #ea4335; }
+    .nt-logo span:nth-child(3) { color: #fbbc05; }
+    .nt-logo span:nth-child(5) { color: #34a853; }
     .nt-search {
-      width: 100%;
-      padding: 11px 14px;
-      border-radius: 9px;
-      border: 1px solid var(--fluent-stroke-strong);
-      background: var(--fluent-subtle);
-      color: var(--fluent-fg);
-      font: 14px inherit;
-      outline: none;
+      width: 100%; box-sizing: border-box; height: 56px;
+      padding: 0 20px 0 48px; border-radius: 24px;
+      border: 0; background: #f1f3f4 no-repeat 18px center;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='%239aa0a6'%3E%3Cpath d='M15.5 14h-.8l-.3-.3A6.5 6.5 0 1 0 14 15.5l.3.3v.8l5 5 1.5-1.5-5-5zm-6 0a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z'/%3E%3C/svg%3E");
+      color: inherit; font: 16px Arial, sans-serif; outline: none;
     }
-    .nt-search:focus {
-      border-color: var(--fluent-accent);
+    .nt-search:hover, .nt-search:focus {
+      background-color: #e8eaed;
     }
+    body[data-ui-theme="dark"] .nt-search { background-color: #303134; }
     .nt-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
-      gap: 10px;
+      display: grid; grid-template-columns: repeat(5, 112px);
+      gap: 8px 4px; justify-content: center; margin-top: 8px;
     }
     .nt-tile {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 7px;
-      padding: 12px 8px;
-      border-radius: 9px;
-      border: 1px solid var(--fluent-stroke);
-      background: var(--fluent-subtle);
-      color: var(--fluent-fg);
-      text-decoration: none;
-      font-size: 12px;
-      text-align: center;
-      overflow: hidden;
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      padding: 10px 4px; border-radius: 8px; color: inherit;
+      text-decoration: none; font-size: 12px; text-align: center;
     }
-    .nt-tile:hover {
-      border-color: var(--fluent-stroke-strong);
-      filter: brightness(1.03);
+    .nt-tile:hover { background: rgba(128,128,128,.15); }
+    .nt-tile .circle {
+      width: 48px; height: 48px; border-radius: 50%; background: #f1f3f4;
+      display: grid; place-items: center;
     }
-    .nt-tile img, .nt-tile span.ico {
-      width: 24px;
-      height: 24px;
-      object-fit: contain;
-      display: grid;
-      place-items: center;
-      font-size: 20px;
-    }
-    .nt-tile span.title {
-      width: 100%;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
+    body[data-ui-theme="dark"] .nt-tile .circle { background: #3c4043; }
+    .nt-tile img { width: 24px; height: 24px; object-fit: contain; }
+    .nt-tile .title {
+      width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
     }
   </style>
 </head>
 <body class="nt-page">
-  <main class="nt-card">
-    <div class="nt-top">
-      <div class="brand-group">
-        <div class="brand-mark">K</div>
-        <div>
-          <strong>Kompabar</strong>
-          <small>Yeni Sekme Ana Ekranı</small>
-        </div>
-      </div>
-      <div style="display:flex;gap:8px;">
-        <button id="ntBookmarks" class="icon-action" type="button">⭐ Yer İmleri</button>
-        <button id="ntOptions" class="icon-action" type="button">⚙️ Ayarlar</button>
-      </div>
-    </div>
-    <input id="ntSearch" class="nt-search" type="search" placeholder="Yer imlerinde veya web'de ara...">
-    <div id="ntGrid" class="nt-grid"></div>
+  <main class="nt-center">
+    <div class="nt-logo" aria-label="Google"><span>G</span><span>o</span><span>o</span><span>g</span><span>l</span><span>e</span></div>
+    <input id="ntSearch" class="nt-search" type="search" autofocus autocomplete="off" aria-label="Google'da ara">
   </main>
   <script src="newtab.js"></script>
   <script src="content.js"></script>
 </body>
 </html>
+

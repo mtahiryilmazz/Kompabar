@@ -1,4 +1,4 @@
-(() => {
+﻿(() => {
   "use strict";
   const grid = document.getElementById("ntGrid");
   const search = document.getElementById("ntSearch");
@@ -31,9 +31,7 @@
   function renderTiles(items, favicons, query = "") {
     if (!grid) return;
     const q = query.trim().toLowerCase();
-    const filtered = q
-      ? items.filter(it => (it.title || "").toLowerCase().includes(q) || (it.url || "").toLowerCase().includes(q))
-      : items.slice(0, 18);
+    const filtered = items.slice(0, 10);
 
     grid.replaceChildren();
     for (const item of filtered) {
@@ -42,17 +40,18 @@
       a.href = item.url;
       a.title = item.title || item.url;
 
+      const circle = document.createElement("div"); circle.className = "circle"; a.appendChild(circle);
       const fav = favicons?.[item.url];
       if (fav) {
         const img = document.createElement("img");
         img.src = fav;
         img.alt = "";
-        a.appendChild(img);
+        circle.appendChild(img);
       } else {
         const ico = document.createElement("span");
         ico.className = "ico";
         ico.textContent = "🌐";
-        a.appendChild(ico);
+        circle.appendChild(ico);
       }
 
       const title = document.createElement("span");
@@ -86,10 +85,6 @@
     }
   });
 
-  search?.addEventListener("input", () => {
-    renderTiles(cachedItems, cachedFavicons, search.value);
-  });
-
   search?.addEventListener("keydown", e => {
     if (e.key === "Enter" && search.value.trim()) {
       const val = search.value.trim();
@@ -100,3 +95,6 @@
     }
   });
 })();
+
+
+
